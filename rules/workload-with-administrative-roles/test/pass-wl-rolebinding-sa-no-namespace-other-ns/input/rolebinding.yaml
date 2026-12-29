@@ -2,9 +2,9 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   name: bind-test
-  namespace: other
+  namespace: kube-system
 subjects:
-# no namespace: this is other/default, not the pod's default/default
+# no namespace: this is kube-system/default, not the pod's default/default
 - kind: ServiceAccount
   name: default
 roleRef:

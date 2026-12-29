@@ -37,20 +37,20 @@
             {
                 "object": {
                     "apiVersion": "rbac.authorization.k8s.io/v1",
-                    "kind": "RoleBinding",
+                    "kind": "ClusterRoleBinding",
                     "metadata": {
-                        "name": "app",
-                        "namespace": ""
+                        "name": "app"
                     },
                     "subjects": [
                         {
                             "kind": "ServiceAccount",
-                            "name": "app"
+                            "name": "app",
+                            "namespace": "default"
                         }
                     ],
                     "roleRef": {
                         "apiGroup": "rbac.authorization.k8s.io",
-                        "kind": "Role",
+                        "kind": "ClusterRole",
                         "name": "app"
                     }
                 },
@@ -66,7 +66,7 @@
             {
                 "object": {
                     "apiVersion": "rbac.authorization.k8s.io/v1",
-                    "kind": "Role",
+                    "kind": "ClusterRole",
                     "metadata": {
                         "name": "app"
                     },

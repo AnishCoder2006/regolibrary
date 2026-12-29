@@ -2,7 +2,7 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: app
-  namespace: team-b
+  namespace: kube-system
 spec:
   serviceAccountName: app
   containers:

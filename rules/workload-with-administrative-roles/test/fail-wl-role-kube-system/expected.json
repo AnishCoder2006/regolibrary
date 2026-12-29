@@ -1,6 +1,6 @@
 [
     {
-        "alertMessage": "Pod: app in the following namespace: default has administrative roles",
+        "alertMessage": "Pod: app in the following namespace: team-a has administrative roles",
         "failedPaths": null,
         "reviewPaths": null,
         "deletePaths": null,
@@ -25,7 +25,8 @@
                     "apiVersion": "v1",
                     "kind": "ServiceAccount",
                     "metadata": {
-                        "name": "app"
+                        "name": "app",
+                        "namespace": "team-a"
                     }
                 },
                 "failedPaths": null,
@@ -38,12 +39,14 @@
                     "apiVersion": "rbac.authorization.k8s.io/v1",
                     "kind": "RoleBinding",
                     "metadata": {
-                        "name": "app"
+                        "name": "app",
+                        "namespace": "kube-system"
                     },
                     "subjects": [
                         {
                             "kind": "ServiceAccount",
-                            "name": "app"
+                            "name": "app",
+                            "namespace": "team-a"
                         }
                     ],
                     "roleRef": {
@@ -66,12 +69,13 @@
                     "apiVersion": "rbac.authorization.k8s.io/v1",
                     "kind": "Role",
                     "metadata": {
-                        "name": "app"
+                        "name": "app",
+                        "namespace": "kube-system"
                     },
                     "rules": [
                         {
                             "apiGroups": [
-                                ""
+                                "*"
                             ],
                             "resources": [
                                 "*"

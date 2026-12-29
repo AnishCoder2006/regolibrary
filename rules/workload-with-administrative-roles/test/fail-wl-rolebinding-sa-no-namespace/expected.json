@@ -1,6 +1,6 @@
 [
     {
-        "alertMessage": "Pod: test-pd in the following namespace: default has administrative roles",
+        "alertMessage": "Pod: test-pd in the following namespace: kube-system has administrative roles",
         "failedPaths": null,
         "reviewPaths": null,
         "deletePaths": null,
@@ -28,7 +28,7 @@
                     "metadata": {
                         "creationTimestamp": "2022-02-07T11:21:55Z",
                         "name": "default",
-                        "namespace": "default",
+                        "namespace": "kube-system",
                         "resourceVersion": "410",
                         "uid": "5195ed3a-fa3c-46ce-8c66-32d1a83ea41f"
                     },
@@ -49,7 +49,7 @@
                     "kind": "RoleBinding",
                     "metadata": {
                         "name": "bind-test",
-                        "namespace": "default"
+                        "namespace": "kube-system"
                     },
                     "subjects": [
                         {

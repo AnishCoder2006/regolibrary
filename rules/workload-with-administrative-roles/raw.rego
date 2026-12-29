@@ -27,6 +27,7 @@ deny contains msga if {
 	rolebinding.roleRef.name == role.metadata.name
 	rolebinding.roleRef.kind == role.kind
 	role_in_binding_scope(role, rolebinding)
+	grants_cluster_access(rolebinding)
 	rolebinding.subjects[j].kind == "ServiceAccount"
 	rolebinding.subjects[j].name == sa.metadata.name
 	subject_namespace(rolebinding.subjects[j], rolebinding) == obj_namespace(sa)
@@ -164,6 +165,16 @@ role_in_binding_scope(role, rolebinding) if {
 	role.kind == "Role"
 	rolebinding.kind == "RoleBinding"
 	obj_namespace(role) == obj_namespace(rolebinding)
+}
+
+# A RoleBinding grants access only inside its own namespace, also with a ClusterRole.
+# In kube-system that is still enough to take over the cluster, because a pod created
+# there can use the ServiceAccounts of the cluster's controllers.
+grants_cluster_access(rolebinding) if rolebinding.kind == "ClusterRoleBinding"
+
+grants_cluster_access(rolebinding) if {
+	rolebinding.kind == "RoleBinding"
+	obj_namespace(rolebinding) == "kube-system"
 }
 
 # A RoleBinding can leave out the namespace of a ServiceAccount subject,
